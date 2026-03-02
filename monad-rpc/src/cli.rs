@@ -37,6 +37,10 @@ pub struct Cli {
     #[arg(long, default_value_t = 8080)]
     pub rpc_port: u16,
 
+    /// Set the http keepalive secs for RPC
+    #[arg(long, default_value_t = 60)]
+    pub http_keepalive_secs: u64,
+
     /// Set the node config path
     #[arg(long)]
     pub node_config: PathBuf,

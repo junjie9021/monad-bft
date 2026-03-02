@@ -407,6 +407,7 @@ async fn main() -> std::io::Result<()> {
             })
             .bind((args.rpc_addr.clone(), args.ws_port))
             .expect("Failed to bind WebSocket server")
+            .keep_alive(Duration::from_secs(args.http_keepalive_secs))
             .shutdown_timeout(1)
             .workers(args.ws_worker_threads)
         })
@@ -427,6 +428,7 @@ async fn main() -> std::io::Result<()> {
                 .service(web::resource("/").route(web::post().to(rpc_handler)))
         })
         .bind((args.rpc_addr, args.rpc_port))?
+        .keep_alive(Duration::from_secs(args.http_keepalive_secs))
         .shutdown_timeout(1)
         .workers(args.worker_threads)
         .run(),
@@ -440,6 +442,7 @@ async fn main() -> std::io::Result<()> {
                 .service(web::resource("/").route(web::post().to(rpc_handler)))
         })
         .bind((args.rpc_addr, args.rpc_port))?
+        .keep_alive(Duration::from_secs(args.http_keepalive_secs))
         .shutdown_timeout(1)
         .workers(args.worker_threads)
         .run(),
